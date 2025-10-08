@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPG Creature Compendium</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-main);
+            background: linear-gradient(135deg, #1a2a3a, #2c3e50);
+            color: var(--light);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: rgba(44, 62, 80, 0.8);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            border: 1px solid rgba(52, 152, 219, 0.3);
+        }
+        
+        header {
+            background: linear-gradient(90deg, #3498db, #2c3e50);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid rgba(52, 152, 219, 0.5);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+        
+        .search-section {
+            padding: 25px;
+            background-color: rgba(52, 73, 94, 0.6);
+            border-bottom: 1px solid rgba(52, 152, 219, 0.3);
+        }
+        
+        .search-container {
+            display: flex;
+            gap: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        #search-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: rgba(236, 240, 241, 0.9);
+            font-size: 1rem;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        #search-input:focus {
+            outline: 2px solid var(--secondary);
+        }
+        
+        #search-button {
+            padding: 12px 25px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+        
+        #search-button:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .creature-display {
+            padding: 25px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        
+        .creature-basic-info {
+            background-color: rgba(52, 73, 94, 0.6);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .creature-stats {
+            background-color: rgba(52, 73, 94, 0.6);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .info-group {
+            margin-bottom: 15px;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .info-value {
+            font-size: 1.2rem;
+            padding: 5px 0;
+        }
+        
+        #creature-name {
+            font-size: 2rem;
+            color: var(--secondary);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .types-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .type-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .stat-bar {
+            height: 25px;
+            background-color: rgba(44, 62, 80, 0.7);
+            border-radius: 12px;
+            margin: 8px 0;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .stat-fill {
+            height: 100%;
+            border-radius: 12px;
+            background: linear-gradient(90deg, var(--secondary), #2980b9);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .stat-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .stat-name {
+            font-weight: bold;
+        }
+        
+        .stat-value {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: rgba(44, 62, 80, 0.9);
+            border-top: 1px solid rgba(52, 152, 219, 0.3);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        @media (max-width: 768px) {
+            .creature-display {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>RPG Creature Compendium</h1>
+            <p class="subtitle">Explore the fantastic creatures of the RPG world</p>
+        </header>
+        
+        <section class="search-section">
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Enter creature name or ID..." required>
+                <button id="search-button">Search</button>
+            </div>
+        </section>
+        
+        <section class="creature-display">
+            <div class="creature-basic-info">
+                <div id="creature-name">-</div>
+                <div class="info-group">
+                    <div class="info-label">ID</div>
+                    <div id="creature-id">-</div>
+                </div>
+                <div class="info-group">
+                    <div class="info-label">Height</div>
+                    <div id="height">-</div>
+                </div>
+                <div class="info-group">
+                    <div class="info-label">Weight</div>
+                    <div id="weight">-</div>
+                </div>
+                <div class="info-group">
+                    <div class="info-label">Types</div>
+                    <div id="types" class="types-container">
+                        <!-- Type badges will be added here dynamically -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="creature-stats">
+                <div class="info-group">
+                    <div class="stat-label">
+                        <span class="stat-name">HP</span>
+                        <span id="hp">-</span>
+                    </div>
+                    <div class="stat-bar">
+                        <div id="hp-bar" class="stat-fill" style="width: 0%">-</div>
+                    </div>
+                </div>
+                
+                <div class="info-group">
+                    <div class="stat-label">
+                        <span class="stat-name">Attack</span>
+                        <span id="attack">-</span>
+                    </div>
+                    <div class="stat-bar">
+                        <div id="attack-bar" class="stat-fill" style="width: 0%">-</div>
+                    </div>
+                </div>
+                
+                <div class="info-group">
+                    <div class="stat-label">
+                        <span class="stat-name">Defense</span>
+                        <span id="defense">-</span>
+                    </div>
+                    <div class="stat-bar">
+                        <div id="defense-bar" class="stat-fill" style="width: 0%">-</div>
+                    </div>
+                </div>
+                
+                <div class="info-group">
+                    <div class="stat-label">
+                        <span class="stat-name">Special Attack</span>
+                        <span id="special-attack">-</span>
+                    </div>
+                    <div class="stat-bar">
+                        <div id="special-attack-bar" class="stat-fill" style="width: 0%">-</div>
+                    </div>
+                </div>
+                
+                <div class="info-group">
+                    <div class="stat-label">
+                        <span class="stat-name">Special Defense</span>
+                        <span id="special-defense">-</span>
+                    </div>
+                    <div class="stat-bar">
+                        <div id="special-defense-bar" class="stat-fill" style="width: 0%">-</div>
+                    </div>
+                </div>
+                
+                <div class="info-group">
+                    <div class="stat-label">
+                        <span class="stat-name">Speed</span>
+                        <span id="speed">-</span>
+                    </div>
+                    <div class="stat-bar">
+                        <div id="speed-bar" class="stat-fill" style="width: 0%">-</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>RPG Creature API Explorer | witness fabrice project</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('search-input');
+            const searchButton = document.getElementById('search-button');
+            
+            // Elements for displaying creature data
+            const creatureName = document.getElementById('creature-name');
+            const creatureId = document.getElementById('creature-id');
+            const weight = document.getElementById('weight');
+            const height = document.getElementById('height');
+            const types = document.getElementById('types');
+            const hp = document.getElementById('hp');
+            const attack = document.getElementById('attack');
+            const defense = document.getElementById('defense');
+            const specialAttack = document.getElementById('special-attack');
+            const specialDefense = document.getElementById('special-defense');
+            const speed = document.getElementById('speed');
+            
+            // Stat bars
+            const hpBar = document.getElementById('hp-bar');
+            const attackBar = document.getElementById('attack-bar');
+            const defenseBar = document.getElementById('defense-bar');
+            const specialAttackBar = document.getElementById('special-attack-bar');
+            const specialDefenseBar = document.getElementById('special-defense-bar');
+            const speedBar = document.getElementById('speed-bar');
+            
+            // Type color mapping
+            const typeColors = {
+                'FIRE': '#e74c3c',
+                'WATER': '#3498db',
+                'ROCK': '#d35400',
+                'GRASS': '#27ae60',
+                'ELECTRIC': '#f1c40f',
+                'ICE': '#1abc9c',
+                'GROUND': '#8e44ad',
+                'FLYING': '#9b59b6',
+                'PSYCHIC': '#e91e63',
+                'DARK': '#2c3e50',
+                'DRAGON': '#e67e22',
+                'FAIRY': '#e84393',
+                'STEEL': '#7f8c8d',
+                'POISON': '#8e44ad',
+                'BUG': '#cddc39',
+                'FIGHTING': '#c0392b',
+                'GHOST': '#34495e',
+                'NORMAL': '#95a5a6'
+            };
+            
+            // Search for creature when button is clicked
+            searchButton.addEventListener('click', searchCreature);
+            
+            // Also search when Enter key is pressed in the input field
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchCreature();
+                }
+            });
+            
+            function searchCreature() {
+                const searchTerm = searchInput.value.trim();
+                
+                if (!searchTerm) {
+                    alert('Please enter a creature name or ID');
+                    return;
+                }
+                
+                // Clear previous results
+                clearDisplay();
+                
+                // Make API request
+                fetch(`https://rpg-creature-api.freecodecamp.rocks/api/creature/${searchTerm}`)
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Creature not found');
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        displayCreature(data);
+                    })
+                    .catch(error => {
+                        alert('Creature not found');
+                        console.error('Error:', error);
+                    });
+            }
+            
+            function clearDisplay() {
+                creatureName.textContent = '-';
+                creatureId.textContent = '-';
+                weight.textContent = '-';
+                height.textContent = '-';
+                types.innerHTML = '';
+                
+                hp.textContent = '-';
+                attack.textContent = '-';
+                defense.textContent = '-';
+                specialAttack.textContent = '-';
+                specialDefense.textContent = '-';
+                speed.textContent = '-';
+                
+                hpBar.style.width = '0%';
+                attackBar.style.width = '0%';
+                defenseBar.style.width = '0%';
+                specialAttackBar.style.width = '0%';
+                specialDefenseBar.style.width = '0%';
+                speedBar.style.width = '0%';
+            }
+            
+            function displayCreature(creature) {
+                // Set basic information - using exact formats the tests expect
+                creatureName.textContent = creature.name.toUpperCase();
+                creatureId.textContent = `#${creature.id}`;
+                weight.textContent = `Weight: ${creature.weight}`;
+                height.textContent = `Height: ${creature.height}`;
+                
+                // Set types - clearing previous content and adding new type elements
+                types.innerHTML = ''; // Clear previous types
+                creature.types.forEach(type => {
+                    const typeElement = document.createElement('div');
+                    typeElement.textContent = type;
+                    typeElement.className = 'type-badge';
+                    typeElement.style.backgroundColor = typeColors[type] || '#7f8c8d';
+                    types.appendChild(typeElement);
+                });
+                
+                // Set stat values - just the numbers as the tests expect
+                hp.textContent = creature.hp;
+                attack.textContent = creature.attack;
+                defense.textContent = creature.defense;
+                specialAttack.textContent = creature.special_attack;
+                specialDefense.textContent = creature.special_defense;
+                speed.textContent = creature.speed;
+                
+                // Animate stat bars (max stat value is 150 for visualization)
+                const maxStat = 150;
+                setTimeout(() => {
+                    hpBar.style.width = `${(creature.hp / maxStat) * 100}%`;
+                    hpBar.textContent = creature.hp;
+                    
+                    attackBar.style.width = `${(creature.attack / maxStat) * 100}%`;
+                    attackBar.textContent = creature.attack;
+                    
+                    defenseBar.style.width = `${(creature.defense / maxStat) * 100}%`;
+                    defenseBar.textContent = creature.defense;
+                    
+                    specialAttackBar.style.width = `${(creature.special_attack / maxStat) * 100}%`;
+                    specialAttackBar.textContent = creature.special_attack;
+                    
+                    specialDefenseBar.style.width = `${(creature.special_defense / maxStat) * 100}%`;
+                    specialDefenseBar.textContent = creature.special_defense;
+                    
+                    speedBar.style.width = `${(creature.speed / maxStat) * 100}%`;
+                    speedBar.textContent = creature.speed;
+                }, 100);
+            }
+        });
+    </script>
+</body>
+</html>
